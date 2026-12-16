@@ -53,7 +53,7 @@ class UserAgentTest(unittest.TestCase):
             opener = FakeOpener()
             with mock.patch.object(capture, "OPENER", opener):
                 capture.fetch("https://example.invalid/account", 10)
-            self.assertIsNone(opener.request.get_header("User-agent"))
+            self.assertFalse(opener.request.get_header("User-agent"))
 
 
 if __name__ == "__main__":

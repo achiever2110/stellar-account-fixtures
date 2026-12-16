@@ -40,9 +40,9 @@ class PassphrasesTest(unittest.TestCase):
         empty = json.dumps({"network_passphrase": ""}).encode()
         with (
             mock.patch.object(capture, "fetch", return_value=empty),
-            self.assertRaisesRegex(capture.Refused, "expected ''"),
+            self.assertRaisesRegex(capture.Refused, "reports network_passphrase ''"),
         ):
-            capture.verify_network(capture.ENDPOINTS["public"], "")
+            capture.verify_network(capture.ENDPOINTS["public"], capture.PASSPHRASES["public"])
 
 
 if __name__ == "__main__":
