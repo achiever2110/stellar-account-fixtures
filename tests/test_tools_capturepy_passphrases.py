@@ -32,13 +32,17 @@ class PassphrasesTest(unittest.TestCase):
 
     def test_verify_network_refuses_other_network_and_empty_passphrase(self) -> None:
         body = json.dumps({"network_passphrase": capture.PASSPHRASES["public"]}).encode()
-        with mock.patch.object(capture, "fetch", return_value=body):
-            with self.assertRaisesRegex(capture.Refused, "network_passphrase"):
-                capture.verify_network(capture.ENDPOINTS["testnet"], capture.PASSPHRASES["testnet"])
+        with (
+            mock.patch.object(capture, "fetch", return_value=body),
+            self.assertRaisesRegex(capture.Refused, "network_passphrase"),
+        ):
+            capture.verify_network(capture.ENDPOINTS["testnet"], capture.PASSPHRASES["testnet"])
         empty = json.dumps({"network_passphrase": ""}).encode()
-        with mock.patch.object(capture, "fetch", return_value=empty):
-            with self.assertRaisesRegex(capture.Refused, "expected ''"):
-                capture.verify_network(capture.ENDPOINTS["public"], "")
+        with (
+            mock.patch.object(capture, "fetch", return_value=empty),
+            self.assertRaisesRegex(capture.Refused, "expected ''"),
+        ):
+            capture.verify_network(capture.ENDPOINTS["public"], "")
 
 
 if __name__ == "__main__":

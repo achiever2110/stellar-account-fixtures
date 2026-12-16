@@ -32,17 +32,19 @@ class EndpointsTest(unittest.TestCase):
         self.assertEqual(sorted(capture.ENDPOINTS), ["public", "testnet"])
 
     def test_unknown_network_is_refused_before_any_fetch(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            with mock.patch.object(capture, "fetch", side_effect=AssertionError("network touched")):
-                with self.assertRaisesRegex(capture.Refused, "unknown network"):
-                    capture.capture(
-                        "plain-account",
-                        real_account_id(),
-                        "plain fixture account",
-                        "futurenet",
-                        Path(tmp),
-                        False,
-                    )
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            mock.patch.object(capture, "fetch", side_effect=AssertionError("network touched")),
+            self.assertRaisesRegex(capture.Refused, "unknown network"),
+        ):
+            capture.capture(
+                "plain-account",
+                real_account_id(),
+                "plain fixture account",
+                "futurenet",
+                Path(tmp),
+                False,
+            )
 
     def test_every_endpoint_is_https_and_nonempty(self) -> None:
         for network, endpoint in capture.ENDPOINTS.items():

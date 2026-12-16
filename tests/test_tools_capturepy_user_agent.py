@@ -12,7 +12,7 @@ from tools import capture
 class FakeResponse:
     status = 200
 
-    def __enter__(self) -> "FakeResponse":
+    def __enter__(self) -> FakeResponse:
         return self
 
     def __exit__(self, *exc: object) -> None:

@@ -36,9 +36,9 @@ empty gap list is gate G2.
 |---|---|---|---|---|
 | 0 | Ground truth | 6 | 6 | 100% |
 | 1 | Repository wrapper | 10 | 10 | 100% |
-| 2 | Coverage | 49 | 51 | 96% |
+| 2 | Coverage | 53 | 55 | 96% |
 | 3 | Consumer contract | 4 | 5 | 80% |
-| **All phases** | **Readiness total** | **69** | **72** | **96%** |
+| **All phases** | **Readiness total** | **73** | **76** | **96%** |
 | Gates | G1 to G5 | 3 | 5 | 60% |
 <!-- PROGRESS:END -->
 
